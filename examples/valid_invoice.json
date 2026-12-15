@@ -1,0 +1,62 @@
+{
+  "invoice_id": "INV-2026-0042",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Managed server hosting (monthly)",
+      "quantity": "2",
+      "unit_price": "145.00",
+      "line_total": "290.00"
+    },
+    {
+      "description": "Technical support hours (10% volume discount)",
+      "quantity": "3",
+      "unit_price": "95.00",
+      "discount_percent": "10%",
+      "line_total": "256.50"
+    },
+    {
+      "description": "Printed technical reference manual",
+      "quantity": "4",
+      "unit_price": "28.50",
+      "line_total": "114.00"
+    },
+    {
+      "description": "Printed quick-start booklet",
+      "quantity": "10",
+      "unit_price": "6.40",
+      "line_total": "64.00"
+    }
+  ],
+  "subtotals": [
+    {
+      "label": "Services (19% VAT)",
+      "start_line": 0,
+      "end_line": 2,
+      "amount": "546.50"
+    },
+    {
+      "label": "Printed publications (7% VAT)",
+      "start_line": 2,
+      "end_line": 4,
+      "amount": "178.00"
+    }
+  ],
+  "net_total": "724.50",
+  "tax_breakdown": [
+    {
+      "label": "Standard VAT",
+      "rate": "19%",
+      "tax_base": "546.50",
+      "tax_amount": "103.84"
+    },
+    {
+      "label": "Reduced VAT",
+      "rate": "7%",
+      "tax_base": "178.00",
+      "tax_amount": "12.46"
+    }
+  ],
+  "total_tax": "116.30",
+  "gross_total": "840.80"
+}

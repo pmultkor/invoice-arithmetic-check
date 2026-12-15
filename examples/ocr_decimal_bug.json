@@ -1,0 +1,35 @@
+{
+  "invoice_id": "INV-2026-0108",
+  "currency": "EUR",
+  "lines": [
+    {
+      "description": "Cloud infrastructure base fee",
+      "quantity": "4",
+      "unit_price": "129.00",
+      "line_total": "516.00"
+    },
+    {
+      "description": "Automated backup storage (GB)",
+      "quantity": "23",
+      "unit_price": "3.80",
+      "line_total": "87.40"
+    },
+    {
+      "description": "Outbound data transfer (OCR dropped decimal point in unit_price)",
+      "quantity": "1",
+      "unit_price": "913",
+      "line_total": "9.13"
+    }
+  ],
+  "net_total": "612.53",
+  "tax_breakdown": [
+    {
+      "label": "Standard VAT",
+      "rate": "19%",
+      "tax_base": "612.53",
+      "tax_amount": "116.38"
+    }
+  ],
+  "total_tax": "116.38",
+  "gross_total": "728.91"
+}
