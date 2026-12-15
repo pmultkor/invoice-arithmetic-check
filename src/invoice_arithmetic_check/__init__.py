@@ -16,7 +16,7 @@ from .model import (
 )
 from .numbers import DecimalSep, parse_decimal
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CellStatus",

@@ -8,7 +8,7 @@ A small Python library and CLI that checks the internal arithmetic of an extract
 - `Decimal` everywhere: `float` and `bool` inputs raise `TypeError` so binary floating-point rounding errors cannot enter checks.
 - Parses US (`1,234.56`), European (`1.234,56`, `€ 516,00`), Swiss (`CHF 1'234.50`), signed/parenthesized, and percentage (`19%`) formats.
 
-This implements the same arithmetic verification concept described at [CheckedPDF: how it checks](https://checkedpdf.com/how-it-checks/), written from scratch as a standalone library.
+This implements the same arithmetic verification concept described at [CheckedPDF: how it checks][how-it-checks], written from scratch as a standalone library.
 
 ## What it checks
 
@@ -158,17 +158,17 @@ parse_decimal(9.13)  # raises TypeError
 
 ## Examples
 
-All files under [`examples/`](examples/) contain synthetic test data. There are no real invoices in this repository.
+All files under [`examples/`][examples] contain synthetic test data. There are no real invoices in this repository.
 
-- [`examples/valid_invoice.json`](examples/valid_invoice.json): multi-line invoice with a percentage discount, two section subtotals, and two VAT rates (19% and 7%). All 12 checks pass and all 24 cells are `CONFIRMED`.
-- [`examples/ocr_decimal_bug.json`](examples/ocr_decimal_bug.json): synthetic invoice with a dropped decimal point (`913` instead of `9.13`) on `line[2].unit_price`. Exits `1` and isolates `line[2]` while confirming all other rows and totals.
-- [`examples/rounding_edge.json`](examples/rounding_edge.json): three-decimal unit prices with `.xx5` rounding midpoints. Passes with the default `0.01` tolerance and flags the `-0.01` difference on `line[1]` when run with `--tolerance 0.00`.
+- [`examples/valid_invoice.json`][valid-invoice]: multi-line invoice with a percentage discount, two section subtotals, and two VAT rates (19% and 7%). All 12 checks pass and all 24 cells are `CONFIRMED`.
+- [`examples/ocr_decimal_bug.json`][ocr-decimal-bug]: synthetic invoice with a dropped decimal point (`913` instead of `9.13`) on `line[2].unit_price`. Exits `1` and isolates `line[2]` while confirming all other rows and totals.
+- [`examples/rounding_edge.json`][rounding-edge]: three-decimal unit prices with `.xx5` rounding midpoints. Passes with the default `0.01` tolerance and flags the `-0.01` difference on `line[1]` when run with `--tolerance 0.00`.
 
 ## What this does not check
 
 - **Original document accuracy:** arithmetic checks prove internal consistency of the numbers you pass in, not that the printed source invoice itself was free of typos or billed the right contract price.
 - **Compensating errors:** if two extracted figures are wrong by equal and opposite amounts, or if both a line total and the grand total were misread consistently, the equations can still balance.
-- **PDF or image extraction:** this library checks structured numeric tables you already extracted. To extract tables from PDF invoices and inspect cell-level verification directly in the browser, see [CheckedPDF](https://checkedpdf.com/) and [how it checks](https://checkedpdf.com/how-it-checks/).
+- **PDF or image extraction:** this library checks structured numeric tables you already extracted. To extract tables from PDF invoices and inspect cell-level verification directly in the browser, see [CheckedPDF][checkedpdf] and [how it checks][how-it-checks].
 - **Tax or legal compliance:** checking that `tax_base * rate == tax_amount` does not determine whether the chosen VAT rate is legally applicable or deductible.
 
 ## Development
@@ -182,4 +182,12 @@ mypy --strict src
 
 ## License
 
-[MIT](LICENSE). Published by [CheckedPDF](https://checkedpdf.com/).
+[MIT][license]. Published by [CheckedPDF][checkedpdf].
+
+[how-it-checks]: https://checkedpdf.com/how-it-checks/
+[examples]: https://github.com/pmultkor/invoice-arithmetic-check/tree/main/examples/
+[valid-invoice]: https://github.com/pmultkor/invoice-arithmetic-check/blob/main/examples/valid_invoice.json
+[ocr-decimal-bug]: https://github.com/pmultkor/invoice-arithmetic-check/blob/main/examples/ocr_decimal_bug.json
+[rounding-edge]: https://github.com/pmultkor/invoice-arithmetic-check/blob/main/examples/rounding_edge.json
+[checkedpdf]: https://checkedpdf.com/
+[license]: https://github.com/pmultkor/invoice-arithmetic-check/blob/main/LICENSE

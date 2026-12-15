@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "invoice-arithmetic-check"
-version = "0.1.0"
+version = "0.1.1"
 description = "Verify invoice table arithmetic using Decimal and classify every numeric cell as CONFIRMED, MISMATCH, or UNCHECKED."
 readme = "README.md"
 license = { text = "MIT" }
